@@ -1,0 +1,36 @@
+```
+# Compiled and build artifacts
+*.css.map
+*.scss.css
+*.sass.css
+*.less.css
+
+# Dependencies
+node_modules/
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Editors
+.vscode/
+.idea/
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Coverage reports
+coverage/
+htmlcov/
+.coverage
+
+# Build outputs
+dist/
+build/
+target/
+*.min.js
+*.min.css
+```

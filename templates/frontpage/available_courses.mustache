@@ -15,9 +15,9 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template theme_liquid/frontpage/available_course
+    @template theme_liquid/frontpage/available_courses
 
-    This template renders the a card for the course cards.
+    This template renders the course catalog section with modern dark theme.
 
     Example context (json):
     {
@@ -27,14 +27,25 @@
                 "viewurl": "https://moodlesite/course/view.php?id=2",
                 "courseimage": "https://moodlesite/pluginfile/123/course/overviewfiles/123.jpg",
                 "fullname": "Course name 1",
-                "coursecategory": "Category"
+                "coursecategory": "Category",
+                "summary": "Short description"
             }
         ]
     }
 }}
 
-<div class="card-deck dashboard-card-deck" data-region="card-deck" role="list">
-    {{#courses}}
-        {{> theme_liquid/frontpage/available_course }}
-    {{/courses}}
+<div class="mentorix-catalog-section">
+    <div class="mentorix-catalog-header">
+        <h1 class="mentorix-catalog-title">Каталог курсов</h1>
+        <p class="mentorix-catalog-subtitle">Найдите подходящий курс и начните обучение</p>
+        <div class="mentorix-search-container">
+            <input type="text" class="mentorix-search-input" placeholder="Поиск курсов...">
+        </div>
+    </div>
+    
+    <div class="mentorix-course-grid" data-region="card-deck" role="list">
+        {{#courses}}
+            {{> theme_liquid/frontpage/available_course }}
+        {{/courses}}
+    </div>
 </div>
