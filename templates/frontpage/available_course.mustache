@@ -17,7 +17,7 @@
 {{!
     @template theme_liquid/frontpage/available_course
 
-    This template renders the a card for the course cards.
+    This template renders the a card for the course cards in modern dark theme.
 
     Example context (json):
     {
@@ -27,33 +27,32 @@
                 "viewurl": "https://moodlesite/course/view.php?id=2",
                 "courseimage": "https://moodlesite/pluginfile/123/course/overviewfiles/123.jpg",
                 "fullname": "Course name 1",
-                "coursecategory": "Category"
+                "coursecategory": "Category",
+                "summary": "Short course description here"
             }
         ]
     }
 }}
 
-<div class="card dashboard-card" role="listitem"
-     data-region="course-content"
-     data-course-id="{{{id}}}">
-    <a href="{{viewurl}}" tabindex="-1">
-        <div class="card-img dashboard-card-img" style='background-image: url("{{{courseimage}}}");'>
-            <span class="sr-only">{{fullname}}</span>
+<div class="mentorix-course-card" role="listitem" data-region="course-content" data-course-id="{{{id}}}">
+    <a href="{{viewurl}}" class="mentorix-course-link" tabindex="-1">
+        <div class="mentorix-card-body">
+            <div class="mentorix-card-icon">
+                {{#courseimage}}
+                    <img src="{{{courseimage}}}" alt="{{fullname}}" class="mentorix-card-img">
+                {{/courseimage}}
+                {{^courseimage}}
+                    <span class="mentorix-icon-placeholder">📚</span>
+                {{/courseimage}}
+            </div>
+            <h3 class="mentorix-course-title">{{fullname}}</h3>
+            {{#summary}}
+                <p class="mentorix-course-summary">{{summary}}</p>
+            {{/summary}}
+            {{^summary}}
+                <p class="mentorix-course-summary">{{coursecategory}}</p>
+            {{/summary}}
+            <div class="mentorix-course-badge">Бесплатно</div>
         </div>
     </a>
-    <div class="card-body pr-1 course-info-container" id="course-info-container-{{id}}-{{uniqid}}">
-        <div class="d-flex align-items-start">
-            <div class="w-100 text-truncate">
-                <a href="{{viewurl}}" class="aalink coursename mr-2 mb-1">
-                    <span class="sr-only">
-                        {{#str}}aria:coursename, core_course{{/str}}
-                    </span>
-                    {{fullname}}
-                </a>
-                <div class="text-muted muted d-flex flex-wrap">
-                    {{coursecategory}}
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
